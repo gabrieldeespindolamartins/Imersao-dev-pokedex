@@ -1,0 +1,227 @@
+@font-face {
+  font-family: 'fontePkm'; /* Nome da fonte */
+  src: url('fontes/PKMN-RBYGSC.ttf') format('truetype'); /* Caminho e formato */
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+    background-image: url('imagens/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100vh;
+    margin: 0;
+    font-family: 'fontePkm', sans-serif; /* Fonte personalizada + fallback */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza horizontalmente */
+  justify-content: flex-start; /* Alinha ao topo */
+  background-color: #FF8A3C;
+  height: 600px;
+  width: 370px;
+  border-radius: 20px;
+}
+
+
+
+.tela-preta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3D3D3D;
+  height: 280px;
+  width: 320px;
+  margin-top: 25px;
+  border-radius: 10px;
+  flex-direction: column;
+  position: relative;
+}
+
+.tela-cinza {
+  background-color: #989898;
+  width: 200px;
+  height: 200px;
+  margin: 30px;
+  transition: background-color 0.25s ease, filter 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tela-cinza.ligada {
+  background-color: #E6E6E6;
+  filter: brightness(1.12);
+}
+
+.botao-ligar {
+  position: absolute;
+  right: 84%;
+  height: 40px;
+  cursor: pointer;
+}
+
+/* Conteúdo interno da tela */
+.tela-conteudo {
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Esconde o conteúdo da tela até que ela seja ligada */
+.tela-conteudo {
+  opacity: 0;
+  transform: translateY(6px) scale(0.99);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.tela-cinza.ligada .tela-conteudo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.search-input {
+  width: 120%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.15);
+  margin-bottom: 8px;
+  font-size: 10px;
+  outline: none;
+  font-family: 'fontePkm', sans-serif;
+}
+
+.lista-wrapper {
+  width: 100%;
+  max-height: 145px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.95);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* Hide scrollbar but keep scrolling usable */
+.lista-wrapper {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.lista-wrapper::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+.lista-pokemons {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-pokemons li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-size: 12px;
+  color: #222;
+}
+
+/* Detail view styles */
+.detail-view {
+  display: none;
+  width: 100%;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.detail-view img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.detail-num {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.detail-name {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.back-btn {
+  display: inline-block;
+  background: #eee;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.detail-controls {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.prev-btn, .next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #f3f3f3;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.prev-btn[disabled], .next-btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.poke-num {
+  color: #666;
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.poke-name {
+  color: #111;
+}
+
+.attribution {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+}
